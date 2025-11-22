@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <style>
+        body {
+            background: #f5f5f5;
+            font-family: Arial, sans-serif;
+        }
+
+        /* Top Header */
+        .top-header {
+            width: 100%;
+            height: 85px;
+            background: #8e0f12;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding: 10px 30px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 10;
+        }
+
+        .top-header .top-header-links {
+            display: flex;
+            margin-left: auto; 
+        }
+
+        .top-header .top-header-link {
+            margin-left: 20px;
+            text-decoration: none;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .top-header .top-header-link:hover {
+            color: #f4f4f4;
+            text-decoration: underline;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 240px;
+            height: 100vh;
+            background: #ffffff;
+            position: fixed;
+            top: 0;
+            left: 0;
+            padding-top: 140px;
+            border-right: 1px solid #d9d9d9;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            padding: 12px 20px;
+            font-size: 16px;
+            color: #7a7a7a;
+            text-decoration: none;
+            margin: 4px 0;
+            transition: 0.2s;
+            border-radius: 6px;
+        }
+
+        .sidebar a img {
+            width: 22px;
+            margin-right: 12px;
+        }
+
+        .sidebar a.active {
+            background: #a8151a;
+            color: #ffffff;
+        }
+
+        .sidebar a:hover {
+            background: #a8151a;
+            color: #ffffff;
+        }
+
+        /* Dashboard Content */
+        .student_dashboard {
+            margin-left: 260px;
+            padding: 40px 40px;
+            margin-top: 80px;
+        }
+
+        .profile-banner {
+            background: #8e0f12;
+            margin-top: 20px;
+            padding: 25px;
+            border-radius: 12px;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .profile-banner .icon-circle {
+            width: 85px;
+            height: 85px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: #8e0f12;
+        }
+
+        .payment {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap; 
+            justify-content: space-between; 
+        }
+
+        .card-box {
+            background: #fff;
+            padding: 25px;
+            margin-left: 40px;
+            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+            width: 250px; 
+        }
+
+        .section-box {
+            background: #fff;
+            padding: 25px;
+            margin-left: -80px;
+            margin-top: 25px;
+            border-radius: 12px;
+            box-shadow: 0px 3px 8px rgba(0,0,0,0.1);
+            width: 250px; 
+        }
+
+        h5.section-title {
+            margin-left: -70px;
+            margin-top: 25px;
+            margin-bottom: 15px;
+            font-weight: bold;
+            color: #333;
+        }
+
+        @media (max-width: 768px) {
+            .content {
+                margin-left: 0;
+            }
+            .sidebar {
+                width: 100%;
+                padding-top: 100px;
+            }
+            .payment {
+                flex-direction: column; 
+            }
+        }
+
+        /* Log-out button */
+        .btn-logout {
+            color: #7a7a7a; 
+            background: none;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            font-size: 16px;
+            padding: 12px 20px; 
+            width: 100%; 
+            border-radius: 6px;
+            transition: 0.2s;
+        }
+
+        .btn-logout:hover {
+            background-color: #a8151a; 
+            color: white;
+        }
+
+    </style>
+</head>
+<body>
+    <!-- Top Header -->
+    <div class="top-header">
+        <div class="top-header-links">
+            <a href=" " class="top-header-link">Help</a>
+            <a href=" " class="top-header-link">Notification</a>
+        </div>
+    </div>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <a href=" " class="active">Dashboard</a>
+        <a href=" ">My Profile</a>
+        <a href=" ">Enrollment</a>
+        <a href=" ">Grades</a>
+        <a href=" ">Payment</a>
+        <a href=" ">Library</a>
+        <a href=" ">Settings</a>
+
+        <!-- Logout Form -->
+        <form method="POST" action="{% url 'logout_user' %}">
+            {% csrf_token %}
+            <button type="submit" class="btn-logout" style="margin-top: 100px;">Log-out</button>
+        </form>
+    </div>
+
+    <!-- dashboard -->
+    <div class="student_dashboard">
+        <h4 style="font-weight:bold;color: #8e0f12">Student Dashboard</h4>
+
+        <!-- Profile Banner -->
+        <div class="profile-banner">
+            <div class="icon-circle"></div>
+            <div>
+                <p style="margin-bottom: -5px">Welcome to your dashboard!</p>
+                <h3 class="m-0">{{ request.user.first_name }} {{ request.user.last_name }}</h3>
+                <p>Bachelor of Science in Information Technology</p>
+            </div>
+        </div>
+
+        <div class="row">
+
+            <!-- Payment Boxes Column -->
+            <div class="col-md-5">
+                <div class="payment">
+                    <div class="card-box">
+                        <span class="fw-bold">Prelim</span><br>
+                        Amount: 2500<br>
+                        Payment Status: Paid
+                    </div>
+                    <div class="card-box">
+                        <span class="fw-bold">Midterm</span><br>
+                        Amount: 2500<br>
+                        Payment Status: Paid
+                    </div>
+                    <div class="card-box">
+                        <span class="fw-bold">Finals</span><br>
+                        Amount: 700<br>
+                        Payment Status: Pending
+                    </div>
+                </div>
+            </div>
+
+            <!-- Enrolled Subjects Column -->
+            <div class="col-md-5">
+                <h5 class="section-title">Enrolled Subjects</h5>
+
+                <div class="section-box" style="width:600px;">
+                    ITPS309<br>
+                    Web System and Technologies
+                    8:30-10:00 AM<br>
+                    CL 4<br>
+                    Mr. Cabangon
+                </div>
+
+                <div class="section-box" style="width:600px;">
+                    ITPS307<br>
+                    Advance Database System
+                    7:00-8:30 AM<br>
+                    CL 5<br>
+                    Ms. Garcia
+                </div>
+
+                <div class="section-box" style="width:600px;">
+                    PELEC303<br>
+                    Professional Elective 4
+                    10:00-11:30 AM<br>
+                    CL 3<br>
+                    Mr. Tan
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</body>
+</html>
